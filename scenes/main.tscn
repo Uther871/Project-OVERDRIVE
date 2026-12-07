@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b1hrvkxdcs1ao"]
+
+[ext_resource type="PackedScene" uid="uid://cf3kp63s3lxig" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[node name="main" type="Node2D" unique_id=2115974252]
+
+[node name="lvlgenerator" type="Node" parent="." unique_id=555444053]
+
+[node name="current room" type="Node2D" parent="." unique_id=225125871]
+
+[node name="player" parent="." unique_id=1038097525 instance=ExtResource("1_o5qli")]
+
+[node name="bullets" type="Node2D" parent="." unique_id=1900137706]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1202149207]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=967486607]
+
+[node name="hplabel" type="Label" parent="HUD" unique_id=1847451409]
+offset_right = 40.0
+offset_bottom = 23.0
