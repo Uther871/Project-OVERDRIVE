@@ -1,12 +1,12 @@
 extends Area2D
 
+@onready var sprite = $Sprite2D
+
 var velocity = Vector2.ZERO
 var damage = 0
 var hostile = false
 var lifetime = Balance.bullet_lifetime
 var dead = false
-
-@onready var sprite = $Sprite2D
 
 func _ready():
 	body_entered.connect(on_body_entered)

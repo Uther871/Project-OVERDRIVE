@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://b1hrvkxdcs1ao"]
 
 [ext_resource type="PackedScene" uid="uid://cf3kp63s3lxig" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cnnaaai835pc2" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dsak5db2qrs3w" path="res://scenes/enemy.tscn" id="2_0wfyh"]
 
 [node name="main" type="Node2D" unique_id=2115974252]
+script = ExtResource("1_sugp2")
 
 [node name="lvlgenerator" type="Node" parent="." unique_id=555444053]
 
@@ -19,3 +22,8 @@
 [node name="hplabel" type="Label" parent="HUD" unique_id=1847451409]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="enemies" type="Node2D" parent="." unique_id=148102281]
+
+[node name="enemy" parent="enemies" unique_id=716858994 instance=ExtResource("2_0wfyh")]
+position = Vector2(77, -3)
