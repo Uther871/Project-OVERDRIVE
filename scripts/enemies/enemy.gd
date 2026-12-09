@@ -9,7 +9,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 @onready var hitbox = $hitbox
 @onready var hitbox_shape = $hitbox/CollisionShape2D
 
-var kind = ""
+@export var kind = ""
 var hp = 0
 var speed = 0.0
 var radius = 0.0

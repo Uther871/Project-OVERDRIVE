@@ -1,38 +1,8 @@
 [gd_scene format=3 uid="uid://csa4ptnxqamkb"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ov4ip"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsy63"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtsop"]
+[ext_resource type="TileSet" uid="uid://bckxm4jeuvlb0" path="res://assets/frames/tileset.tres" id="1_36trf"]
 
 [node name="room" type="Node2D" unique_id=720869560]
-
-[node name="Floor" type="Sprite2D" parent="." unique_id=1457990435]
-
-[node name="Walls" type="Node2D" parent="." unique_id=1524493078]
-
-[node name="walltop" type="StaticBody2D" parent="Walls" unique_id=169187036]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/walltop" unique_id=1702559326]
-shape = SubResource("RectangleShape2D_sa2ql")
-
-[node name="wallbottom" type="StaticBody2D" parent="Walls" unique_id=1915799234]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/wallbottom" unique_id=777701570]
-shape = SubResource("RectangleShape2D_ov4ip")
-
-[node name="wallleft" type="StaticBody2D" parent="Walls" unique_id=730153940]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/wallleft" unique_id=1372414135]
-shape = SubResource("RectangleShape2D_vsy63")
-
-[node name="wallright" type="StaticBody2D" parent="Walls" unique_id=1056197082]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/wallright" unique_id=1650851518]
-shape = SubResource("RectangleShape2D_qtsop")
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=667548328]
 
@@ -48,3 +18,9 @@ position = Vector2(0, 1)
 [node name="doorleft" type="Marker2D" parent="DoorMarkers" unique_id=145435338]
 
 [node name="doorright" type="Marker2D" parent="DoorMarkers" unique_id=1493718775]
+
+[node name="floor" type="TileMapLayer" parent="." unique_id=1082707120]
+tile_set = ExtResource("1_36trf")
+
+[node name="walls" type="TileMapLayer" parent="." unique_id=1696370823]
+tile_set = ExtResource("1_36trf")

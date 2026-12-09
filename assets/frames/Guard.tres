@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bvpku7m6oojrn"]
+
+[ext_resource type="Texture2D" uid="uid://dbjlhp1gsh0go" path="res://assets/Guard.png" id="1_j7tql"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqu0d"]
+atlas = ExtResource("1_j7tql")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03vvt"]
+atlas = ExtResource("1_j7tql")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e03d"]
+atlas = ExtResource("1_j7tql")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ob8mm"]
+atlas = ExtResource("1_j7tql")
+region = Rect2(96, 0, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqu0d")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03vvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e03d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ob8mm")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]

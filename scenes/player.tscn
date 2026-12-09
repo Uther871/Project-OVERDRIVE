@@ -44,7 +44,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 8.0
+"speed": 5.0
 }]
 
 [node name="player" type="CharacterBody2D" unique_id=1038097525]
