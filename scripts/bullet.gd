@@ -2,6 +2,9 @@ extends Area2D
 
 @onready var sprite = $Sprite2D
 
+const noname_bullet = preload("res://assets/Noname_bullet.png")
+const enemy_bullet = preload("res://assets/Enemy_bullet.png")
+
 var velocity = Vector2.ZERO
 var damage = 0
 var hostile = false
@@ -15,13 +18,13 @@ func configure(direction, is_hostile, dmg):
 	hostile = is_hostile
 	damage = dmg
 	if hostile:
+		sprite.texture = enemy_bullet
 		velocity = direction.normalized() * Balance.ebullet_speed
 		lifetime = Balance.ebullet_lifetime
-		sprite.modulate = Color("ff6bb5")
 	else:
 		velocity = direction.normalized() * Balance.bullet_speed
 		lifetime = Balance.bullet_lifetime
-		sprite.modulate = Color("ffe66d")
+		sprite.texture = noname_bullet
 	set_collision_mask_value(2, hostile)
 	set_collision_mask_value(3, not hostile)
 

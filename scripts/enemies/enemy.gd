@@ -11,7 +11,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 
 @export var kind = ""
 var hp = 0
-var speed = 0.0
+var speed = 48
 var radius = 0.0
 var contact_damage = 0
 var touch_time = 0.0
@@ -31,7 +31,8 @@ func setup(new_kind):
 func _ready():
 	add_to_group("enemy")
 	if kind == "":
-		setup("scientist")
+		kind = "Doctor"
+	setup(kind)
 	var body_circle = CircleShape2D.new()
 	body_circle.radius = radius
 	body_shape.shape = body_circle
@@ -54,7 +55,7 @@ func _physics_process(delta):
 	var dir = global_position.direction_to(player.global_position)
 	var dist = global_position.distance_to(player.global_position)
 	match kind:
-		"scientist":
+		"Doctor":
 			velocity = dir * speed
 		"guard":
 			guard_behavior(delta, dir, dist)

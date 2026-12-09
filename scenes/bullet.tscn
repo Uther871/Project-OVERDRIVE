@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://b5oaygbypgudt"]
 
+[ext_resource type="Script" uid="uid://ch5k5o3wvk1lq" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
+
 [node name="bullet" type="Area2D" unique_id=856484191]
+script = ExtResource("1_mkf8s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050674300]
+shape = SubResource("RectangleShape2D_mkf8s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1306512213]

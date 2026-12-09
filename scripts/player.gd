@@ -12,6 +12,7 @@ func _ready():
 	add_to_group("player")
 
 func _physics_process(delta):
+	if Game.hp <= 0: return
 	move_player(delta)
 	aim_at_mouse()
 	animate()
