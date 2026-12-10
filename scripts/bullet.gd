@@ -1,7 +1,6 @@
 extends Area2D
 
 @onready var sprite = $Sprite2D
-
 const noname_bullet = preload("res://assets/Noname_bullet.png")
 const enemy_bullet = preload("res://assets/Enemy_bullet.png")
 

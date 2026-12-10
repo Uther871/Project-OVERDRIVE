@@ -3,6 +3,11 @@ extends CharacterBody2D
 signal died(kind, pos)
 
 const bullet_scene = preload("res://scenes/bullet.tscn")
+const enemy_frames = {
+	"Doctor": preload("res://assets/frames/Doctor.tres"),
+	"guard": preload("res://assets/frames/guard.tres"),
+	"boss": preload("res://assets/frames/boss.tres")
+}
 
 @onready var sprite = $AnimatedSprite2D
 @onready var body_shape = $CollisionShape2D
@@ -33,6 +38,9 @@ func _ready():
 	if kind == "":
 		kind = "Doctor"
 	setup(kind)
+	sprite.sprite_frames = enemy_frames[kind]
+	sprite.play("idle")
+	
 	var body_circle = CircleShape2D.new()
 	body_circle.radius = radius
 	body_shape.shape = body_circle

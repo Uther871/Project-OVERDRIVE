@@ -6,7 +6,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 
 var aim = Vector2.RIGHT
 var fire_time = 0.0
-var iframe_time = 0.0
+var iframe_time= 0.0
 
 func _ready():
 	add_to_group("player")

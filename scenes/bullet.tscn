@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ch5k5o3wvk1lq" path="res://scripts/bullet.gd" id="1_mkf8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mkf8s"]
+size = Vector2(3, 3)
 
 [node name="bullet" type="Area2D" unique_id=856484191]
 script = ExtResource("1_mkf8s")
