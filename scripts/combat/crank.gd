@@ -29,6 +29,7 @@ func reset():
 	idle_time = 0.0
 	drain_buffer = 0.0
 	heal_dmg = 0.0
+	changed.emit(lvl, false)
 	
 func in_overdrive():
 	return lvl >= 8
@@ -53,7 +54,7 @@ func add_damage(amount):
 	if lvl < 11:
 		current_dmg += amount 
 		while lvl < 11 and current_dmg >= levels[lvl]["dmg"]:
-			current_dmg -= levels[lvl]["dps"]
+			current_dmg -= levels[lvl]["dmg"]
 			lvl += 1
 			changed.emit(lvl, in_overdrive())
 		
@@ -79,17 +80,17 @@ func _process(delta):
 			Game.take_damage(ticks)
 			if Game.hp <= 0:
 				return
-		else:
-			drain_buffer = 0
+	else:
+		drain_buffer = 0
 			
-		var drop = levels[lvl]["drop"]
-		if lvl > 1 and drop > 0:
-			idle_time += delta
-			if idle_time >= drop:
-				idle_time = 0
-				current_dmg = 0
-				lvl -= 1
-				changed.emit(lvl, in_overdrive())
+	var drop = levels[lvl]["drop"]
+	if lvl > 1 and drop > 0:
+		idle_time += delta
+		if idle_time >= drop:
+			idle_time = 0
+			current_dmg = 0
+			lvl -= 1
+			changed.emit(lvl, in_overdrive())
 			
 			
 		

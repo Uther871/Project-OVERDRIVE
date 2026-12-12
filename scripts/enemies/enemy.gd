@@ -24,10 +24,13 @@ var spawn_time = Balance.spawn_delay
 var shoot_time = 0.0
 var volleys_left = 0
 var guard_distance = 120.0
+var knock = 0.0
+var knock_vel = Vector2.ZERO
 
 func setup(new_kind):
 	kind = new_kind
 	var stats = Balance.enemies[kind]
+	knock = stats["knock"]
 	hp = stats["hp"]
 	speed = stats["speed"]
 	radius = stats["radius"]
@@ -38,6 +41,8 @@ func _ready():
 	if kind == "":
 		kind = "Doctor"
 	setup(kind)
+	if kind == "boss":
+		Game.boss_hp_changed.emit(hp, Balance.enemies["boss"]["hp"])
 	sprite.sprite_frames = enemy_frames[kind]
 	sprite.play("idle")
 	
@@ -70,6 +75,8 @@ func _physics_process(delta):
 		"boss":
 			velocity = dir * speed
 			boss_attack(delta, dir)
+	knock_vel = knock_vel.move_toward(Vector2.ZERO, 900.0 * delta)
+	velocity += knock_vel
 	move_and_slide()
 	animate(dir)
 	touch_time -= delta
@@ -124,12 +131,20 @@ func animate(dir):
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(anim) and sprite.animation != anim:
 		sprite.play(anim)
 
-func take_damage(amount):
+func take_damage(amount, push = Vector2.ZERO):
+	if spawn_time> 0.0:
+		return
 	if hp <= 0:
 		return
 	hp -= amount
-	sprite.modulate = Color(1, 0.3, 0.3)
+	knock_vel += push * knock
+	Game.shake(2.5)
+	if kind == "boss":
+		Game.boss_hp_changed.emit(hp, Balance.enemies["boss"]["hp"])
+	sprite.modulate = Color(1.5, 0.3, 0.3)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.1)
 	if hp <= 0:
+		Game.shake(6.0)
+		Game.enemy_died.emit(global_position)
 		died.emit(kind, global_position)
 		queue_free()

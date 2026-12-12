@@ -8,7 +8,7 @@ const player_friction = 2200
 const player_knock = 300
 const player_fire_interval = 0.5
 const i_frames = 0.65
-const bullet_damage = 3
+const bullet_damage = 5
 const bullet_speed = 620
 const bullet_lifetime = 1
 const altar_after = 1.25          
@@ -17,8 +17,8 @@ const pickup_heal = 4
 
 const enemies = {
 	"Doctor": {"hp": 50,  "speed": 48, "radius": 18, "contact": 20, "drops": 3, "knock": 140},
-	"guard":     {"hp": 100, "speed": 78,  "radius": 22, "contact": 15, "drops": 5, "knock": 100},
-	"boss":      {"hp": 2000, "speed": 66,  "radius": 52, "contact": 100, "drops": 0, "knock": 0.0},
+	"guard":     {"hp": 100, "speed": 96,  "radius": 22, "contact": 15, "drops": 5, "knock": 100},
+	"boss":      {"hp": 2000, "speed": 56,  "radius": 52, "contact": 100, "drops": 0, "knock": 0.0},
 }
 const touch_cooldown = 1.5
 const ebullet_speed = 120

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bv844sftag7fi" path="res://assets/Noname.png" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1tnb"]
-size = Vector2(33, 48)
+size = Vector2(28, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -59,3 +59,6 @@ shape = SubResource("RectangleShape2D_f1tnb")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=292640881]
 sprite_frames = SubResource("SpriteFrames_sa2ql")
 animation = &"run"
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1153167990]
+current = true

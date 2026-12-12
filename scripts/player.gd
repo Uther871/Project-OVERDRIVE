@@ -22,7 +22,7 @@ func _physics_process(delta):
 func move_player(delta):
 	var dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dir != Vector2.ZERO:
-		velocity = velocity.move_toward(dir * Balance.player_speed, Balance.player_accel * delta)
+		velocity = velocity.move_toward(dir * Balance.player_speed * Crank.get_speed(), Balance.player_accel * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, Balance.player_friction * delta)
 	move_and_slide()
@@ -45,11 +45,13 @@ func shoot(delta):
 		get_parent().get_node("bullets").add_child(bullet)
 		bullet.global_position = global_position + aim * 10
 		bullet.configure(aim, false, Balance.bullet_damage)
-		fire_time = Balance.player_fire_interval
-
+		fire_time = Crank.get_cooldown()
+		Game.player_shot.emit()
+		Game.shake(1.5 if Crank.in_overdrive() else 0.5)
 func take_damage(amount, push):
 	if iframe_time > 0.0:
 		return
+	Game.shake(8.0)
 	Game.take_damage(amount)
 	iframe_time = Balance.i_frames
 	velocity += push * Balance.player_knock
