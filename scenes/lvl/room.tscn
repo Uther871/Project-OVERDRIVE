@@ -56,24 +56,3 @@ shape = SubResource("RectangleShape2D_qtsop")
 
 [node name="enemy" parent="." unique_id=716858994 instance=ExtResource("3_3l3m8")]
 position = Vector2(162, 20)
-
-[node name="enemy5" parent="." unique_id=1114779969 instance=ExtResource("3_3l3m8")]
-position = Vector2(71, -111)
-
-[node name="enemy6" parent="." unique_id=1289089873 instance=ExtResource("3_3l3m8")]
-position = Vector2(184, -68)
-
-[node name="enemy7" parent="." unique_id=716501381 instance=ExtResource("3_3l3m8")]
-position = Vector2(39, -56)
-
-[node name="enemy8" parent="." unique_id=1375583549 instance=ExtResource("3_3l3m8")]
-position = Vector2(74, 11)
-
-[node name="enemy2" parent="." unique_id=1108922805 instance=ExtResource("3_3l3m8")]
-position = Vector2(133, -133)
-
-[node name="enemy3" parent="." unique_id=704735912 instance=ExtResource("3_3l3m8")]
-position = Vector2(15, -142)
-
-[node name="enemy4" parent="." unique_id=850363606 instance=ExtResource("3_3l3m8")]
-position = Vector2(111, -46)

@@ -9,6 +9,7 @@ const enemy_frames = {
 	"boss": preload("res://assets/frames/boss.tres")
 }
 
+@export var frames: SpriteFrames
 @onready var sprite = $AnimatedSprite2D
 @onready var body_shape = $CollisionShape2D
 @onready var hitbox = $hitbox
@@ -37,6 +38,10 @@ func setup(new_kind):
 	contact_damage = stats["contact"]
 
 func _ready():
+	if frames != null:
+		var found = enemy_frames.find_key(frames)
+		if found != null:
+			kind = found
 	add_to_group("enemy")
 	if kind == "":
 		kind = "Doctor"
