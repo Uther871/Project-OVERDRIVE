@@ -55,3 +55,4 @@ position = Vector2(8.25, 72)
 shape = SubResource("RectangleShape2D_qtsop")
 
 [node name="enemy" parent="." unique_id=716858994 instance=ExtResource("3_chbml")]
+position = Vector2(6, -46)
