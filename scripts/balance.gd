@@ -18,7 +18,7 @@ const pickup_heal = 4
 const enemies = {
 	"Doctor": {"hp": 50,  "speed": 48, "radius": 18, "contact": 20, "drops": 3, "knock": 140},
 	"guard":     {"hp": 100, "speed": 96,  "radius": 22, "contact": 15, "drops": 5, "knock": 100},
-	"boss":      {"hp": 2000, "speed": 56,  "radius": 52, "contact": 100, "drops": 0, "knock": 0.0},
+	"boss":      {"hp": 2000, "speed": 56,  "radius": 52, "contact": 50, "drops": 0, "knock": 0.0},
 }
 const touch_cooldown = 1.5
 const ebullet_speed = 120
