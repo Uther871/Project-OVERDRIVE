@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://pkxri77xai3l" path="res://scripts/room.gd" id="1_2ofgb"]
 [ext_resource type="TileSet" uid="uid://bckxm4jeuvlb0" path="res://assets/frames/tileset.tres" id="1_u718q"]
 [ext_resource type="PackedScene" uid="uid://dsak5db2qrs3w" path="res://scenes/enemy.tscn" id="3_3l3m8"]
+[ext_resource type="SpriteFrames" uid="uid://bvpku7m6oojrn" path="res://assets/frames/guard.tres" id="4_axg4m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sa2ql"]
 size = Vector2(47, 17)
@@ -56,3 +57,10 @@ shape = SubResource("RectangleShape2D_qtsop")
 
 [node name="enemy" parent="." unique_id=716858994 instance=ExtResource("3_3l3m8")]
 position = Vector2(162, 20)
+frames = ExtResource("4_axg4m")
+kind = "guard"
+
+[node name="AnimatedSprite2D" parent="enemy" index="1" unique_id=431019631]
+sprite_frames = ExtResource("4_axg4m")
+
+[editable path="enemy"]
